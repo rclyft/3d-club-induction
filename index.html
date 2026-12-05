@@ -1,24 +1,22 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Notes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple browser-based notes app that saves notes locally.">
+    <title>Notes App</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="container">
-
-<h1>Notes</h1>
-
-<input type="text" id="inputBox">
-<br>
-<button class="addBtn" onclick="add()">Add</button>
-
-<ul id="list"></ul>
-
-</div>
-
+<main class="container">
+    <h1>Notes</h1>
+    <form id="noteForm">
+        <label class="visually-hidden" for="inputBox">Write a note</label>
+        <input type="text" id="inputBox" placeholder="Write a note..." autocomplete="off">
+        <button class="addBtn" type="submit">Add</button>
+    </form>
+    <ul id="list" aria-label="Saved notes"></ul>
+</main>
 <script src="script.js"></script>
-
 </body>
 </html>
