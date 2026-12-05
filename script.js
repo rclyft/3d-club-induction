@@ -30,6 +30,8 @@ function show() {
         noteText.textContent = notes[i];
         deleteButton.textContent = "Delete";
         deleteButton.className = "deleteBtn";
+        deleteButton.type = "button";
+        deleteButton.setAttribute("aria-label", "Delete note: " + notes[i]);
 
         deleteButton.addEventListener("click", (function (index) {
             return function () {
@@ -38,17 +40,19 @@ function show() {
         })(i));
 
         li.appendChild(noteText);
-        li.appendChild(document.createTextNode(" "));
         li.appendChild(deleteButton);
         list.appendChild(li);
     }
 }
 
-function add() {
+function add(event) {
+    event.preventDefault();
+
     var input = document.getElementById("inputBox");
     var note = input.value.trim();
 
     if (note === "") {
+        input.focus();
         return;
     }
 
@@ -56,6 +60,7 @@ function add() {
     saveNotes();
     input.value = "";
     show();
+    input.focus();
 }
 
 function del(index) {
@@ -68,4 +73,5 @@ function del(index) {
     show();
 }
 
+document.getElementById("noteForm").addEventListener("submit", add);
 show();
